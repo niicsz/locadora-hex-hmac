@@ -1,4 +1,4 @@
-# Locadora - Hexagonal + OpenAPI Spring Codegen + HMAC (Java 17)
+# Locadora - Hexagonal + OpenAPI Spring Codegen + HMAC 
 
 ## Build
 ```bash
