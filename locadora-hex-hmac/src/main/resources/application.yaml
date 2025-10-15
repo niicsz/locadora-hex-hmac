@@ -1,0 +1,11 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: locadora-hex-hmac
+
+security:
+  hmac:
+    # mapa de apiKey -> secret (exemplo; use Vault/Secrets em prod)
+    keys: {'demo-key':'demo-secret'}

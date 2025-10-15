@@ -1,0 +1,281 @@
+openapi: 3.0.3
+info:
+  title: API Locadora
+  version: 1.0.0
+  description: API da Locadora (interfaces geradas com Spring Codegen)
+servers:
+  - url: /api
+paths:
+  /vehicles:
+    post:
+      tags: [Veiculos]
+      summary: Cadastrar veículo
+      operationId: createVehicle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VehicleCreate'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehicle'
+    get:
+      tags: [Veiculos]
+      summary: Consultar veículos
+      operationId: listVehicles
+      parameters:
+        - in: query
+          name: placa
+          schema: { type: string }
+        - in: query
+          name: modelo
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Vehicle' }
+
+  /vehicles/{placa}:
+    put:
+      tags: [Veiculos]
+      summary: Alterar veículo
+      operationId: updateVehicle
+      parameters:
+        - in: path
+          name: placa
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VehicleUpdate'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehicle'
+
+  /clients:
+    post:
+      tags: [Clientes]
+      summary: Cadastrar cliente
+      operationId: createClient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClientCreate'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+    get:
+      tags: [Clientes]
+      summary: Consultar clientes
+      operationId: listClients
+      parameters:
+        - in: query
+          name: cpf
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Client' }
+
+  /rentals:
+    post:
+      tags: [Alugueis]
+      summary: Registrar aluguel
+      operationId: createRental
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RentalCreate'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rental'
+    get:
+      tags: [Alugueis]
+      summary: Consultar alugueis
+      operationId: listRentals
+      parameters:
+        - in: query
+          name: cpf
+          schema: { type: string }
+        - in: query
+          name: placa
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Rental' }
+
+  /rentals/{id}:
+    put:
+      tags: [Alugueis]
+      summary: Alterar aluguel
+      operationId: updateRental
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RentalUpdate'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rental'
+
+  /returns:
+    post:
+      tags: [Devolucoes]
+      summary: Registrar devolução
+      operationId: createReturn
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReturnCreate'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rental'
+
+  /pricing/calc:
+    post:
+      tags: [Preco]
+      summary: Calcular valor total
+      operationId: calcPrice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PriceCalcRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceCalcResponse'
+
+components:
+  schemas:
+    VehicleCreate:
+      type: object
+      required: [placa, modelo, cor, ano, precoDiario]
+      properties:
+        placa: { type: string }
+        modelo: { type: string }
+        cor: { type: string }
+        ano: { type: integer, format: int32 }
+        precoDiario: { type: number, format: double }
+    VehicleUpdate:
+      type: object
+      properties:
+        modelo: { type: string }
+        cor: { type: string }
+        ano: { type: integer, format: int32 }
+        precoDiario: { type: number, format: double }
+    Vehicle:
+      allOf:
+        - $ref: '#/components/schemas/VehicleCreate'
+
+    ClientCreate:
+      type: object
+      required: [nome, cpf, cartaoCredito]
+      properties:
+        nome: { type: string }
+        cpf: { type: string }
+        cartaoCredito: { type: string }
+    Client:
+      allOf:
+        - $ref: '#/components/schemas/ClientCreate'
+
+    RentalCreate:
+      type: object
+      required: [cpf, placa, dias]
+      properties:
+        cpf: { type: string }
+        placa: { type: string }
+        dias: { type: integer, format: int32 }
+    RentalUpdate:
+      type: object
+      properties:
+        dias: { type: integer, format: int32 }
+    Rental:
+      type: object
+      properties:
+        id: { type: string }
+        cpf: { type: string }
+        placa: { type: string }
+        dias: { type: integer, format: int32 }
+        precoTotal: { type: number, format: double }
+        status: 
+          type: string
+          enum: [ATIVO, DEVOLVIDO]
+
+    ReturnCreate:
+      type: object
+      required: [rentalId, dataPagamento, valorPagamento]
+      properties:
+        rentalId: { type: string }
+        dataPagamento: { type: string, format: date-time }
+        valorPagamento: { type: number, format: double }
+
+    PriceCalcRequest:
+      type: object
+      required: [precoDiario, diasContratados, diasEfetivos, atrasoMinutos]
+      properties:
+        precoDiario: { type: number, format: double }
+        diasContratados: { type: integer, format: int32 }
+        diasEfetivos: { type: integer, format: int32 }
+        atrasoMinutos: { type: integer, format: int32 }
+    PriceCalcResponse:
+      type: object
+      properties:
+        total: { type: number, format: double }
