@@ -13,6 +13,14 @@ public class Client {
         this.cartaoCredito = cartaoCredito;
     }
 
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
     public String getCpf() {
         return cpf;
     }
@@ -21,4 +29,11 @@ public class Client {
         this.cpf = cpf;
     }
 
+    public String getCartaoCredito() {
+        return cartaoCredito;
+    }
+
+    public void setCartaoCredito(String cartaoCredito) {
+        this.cartaoCredito = cartaoCredito;
+    }
 }
