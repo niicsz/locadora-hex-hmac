@@ -7,6 +7,11 @@ mvn clean package
 
 Isso vai gerar as interfaces a partir de `src/main/resources/openapi/locadora.yaml`
 (`openapi-generator-maven-plugin`, spring codegen, `interfaceOnly=true`).
+Se precisar pular a geração (por exemplo, para apenas compilar código já gerado), use:
+
+```bash
+mvn -Dopenapi.generator.skip=true clean package
+```
 
 ## Run
 ```bash

@@ -1,5 +1,6 @@
 package com.example.locadora.config;
 
+import com.example.locadora.util.AppConstants;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -14,7 +15,7 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/actuator/**").permitAll()
+                    .requestMatchers(AppConstants.ACTUATOR_MATCHER).permitAll()
                     .anyRequest().authenticated()
             )
             .addFilterBefore(hmacAuthFilter, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class);
